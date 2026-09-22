@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+<defs>
+<marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0,0 L10,4 L0,8 z" fill="#3f4750"/>
+</marker>
+</defs>
+<rect width="1536" height="1024" fill="white"/>
+<rect x="40" y="120" width="280" height="420" rx="16" fill="#dbeafe" stroke="#3f4750" stroke-width="2"/>
+<text x="180" y="158" font-family="Helvetica, Arial, sans-serif" font-size="23" fill="#222" text-anchor="middle" font-weight="bold">Train on mouse</text>
+<text x="180" y="188" font-family="Helvetica, Arial, sans-serif" font-size="23" fill="#222" text-anchor="middle" font-weight="bold">VISp wiring</text>
+<line x1="235.9" y1="294.1" x2="225.2" y2="325.8" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="225.2" y1="325.8" x2="180.7" y2="344.5" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="180.7" y1="344.5" x2="128.9" y2="333.2" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="128.9" y1="333.2" x2="111.1" y2="298.9" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="111.1" y1="298.9" x2="129.2" y2="260.0" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="129.2" y1="260.0" x2="178.5" y2="258.8" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="178.5" y1="258.8" x2="214.4" y2="262.2" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="214.4" y1="262.2" x2="235.9" y2="294.1" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="235.9" y1="294.1" x2="128.9" y2="333.2" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="180.7" y1="344.5" x2="129.2" y2="260.0" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="111.1" y1="298.9" x2="214.4" y2="262.2" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="225.2" y1="325.8" x2="178.5" y2="258.8" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="235.9" cy="294.1" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="225.2" cy="325.8" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="180.7" cy="344.5" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="128.9" cy="333.2" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="111.1" cy="298.9" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="129.2" cy="260.0" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="178.5" cy="258.8" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="214.4" cy="262.2" r="7.6" fill="#bcd3f5" stroke="#3f4750" stroke-width="1.5"/>
+<text x="180" y="430" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222" text-anchor="middle" font-weight="normal">source wiring diagram:</text>
+<text x="180" y="452" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222" text-anchor="middle" font-weight="normal">dots = neurons,</text>
+<text x="180" y="474" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222" text-anchor="middle" font-weight="normal">arrows = synapses</text>
+<text x="180" y="510.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222" text-anchor="middle" font-weight="normal">Paper 1 GNN + labels</text>
+<rect x="380" y="166.0" width="280" height="68" rx="16" fill="#ffe4cf" stroke="#3f4750" stroke-width="2"/>
+<text x="520" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">Zero-shot: apply untouched</text>
+<line x1="322" y1="200.0" x2="376" y2="200.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="664" y1="200.0" x2="700" y2="200.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="380" y="286.0" width="280" height="68" rx="16" fill="#ffe4cf" stroke="#3f4750" stroke-width="2"/>
+<text x="520" y="326.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">Feature alignment</text>
+<line x1="322" y1="320.0" x2="376" y2="320.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="664" y1="320.0" x2="700" y2="320.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="380" y="406.0" width="280" height="68" rx="16" fill="#ffe4cf" stroke="#3f4750" stroke-width="2"/>
+<text x="520" y="446.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">Fine-tune: few new labels</text>
+<line x1="322" y1="440.0" x2="376" y2="440.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="664" y1="440.0" x2="700" y2="440.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="950.0" y="84.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Generalization matrix (held-out R²)</text>
+<text x="830.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222" text-anchor="middle" font-weight="normal">test: VISp</text>
+<text x="950.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222" text-anchor="middle" font-weight="normal">test: other areas</text>
+<text x="1070.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222" text-anchor="middle" font-weight="normal">test: fly</text>
+<text x="758" y="205.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="end" font-weight="normal">train: VISp</text>
+<rect x="770" y="140" width="120" height="120" rx="4" fill="#bfe6cd" stroke="#3f4750" stroke-width="2"/>
+<rect x="890" y="140" width="120" height="120" rx="4" fill="#f6cfa8" stroke="#3f4750" stroke-width="2"/>
+<rect x="1010" y="140" width="120" height="120" rx="4" fill="#f6cfa8" stroke="#3f4750" stroke-width="2"/>
+<text x="758" y="325.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="end" font-weight="normal">train: pooled mouse</text>
+<rect x="770" y="260" width="120" height="120" rx="4" fill="#f6cfa8" stroke="#3f4750" stroke-width="2"/>
+<rect x="890" y="260" width="120" height="120" rx="4" fill="#bfe6cd" stroke="#3f4750" stroke-width="2"/>
+<rect x="1010" y="260" width="120" height="120" rx="4" fill="#f6cfa8" stroke="#3f4750" stroke-width="2"/>
+<text x="758" y="445.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="end" font-weight="normal">train: fly</text>
+<rect x="770" y="380" width="120" height="120" rx="4" fill="#f6cfa8" stroke="#3f4750" stroke-width="2"/>
+<rect x="890" y="380" width="120" height="120" rx="4" fill="#f6cfa8" stroke="#3f4750" stroke-width="2"/>
+<rect x="1010" y="380" width="120" height="120" rx="4" fill="#bfe6cd" stroke="#3f4750" stroke-width="2"/>
+<text x="950.0" y="534.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#222" text-anchor="middle" font-weight="normal">green diagonal = same distribution; peach off-diagonal = transfer</text>
+<rect x="1160" y="120" width="336" height="240" rx="16" fill="#d9f2e3" stroke="#3f4750" stroke-width="2"/>
+<text x="1328.0" y="158" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" text-anchor="middle" font-weight="bold">Fly visual system</text>
+<text x="1328.0" y="182" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" text-anchor="middle" font-weight="bold">(FlyWire)</text>
+<text x="1328.0" y="208" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">~139k neurons,</text>
+<text x="1328.0" y="227" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">54.5M synapses,</text>
+<text x="1328.0" y="246" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">noisy literature labels</text>
+<line x1="1356.5" y1="314.2" x2="1346.2" y2="329.3" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1346.2" y1="329.3" x2="1323.5" y2="332.5" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1323.5" y1="332.5" x2="1311.1" y2="324.9" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1311.1" y1="324.9" x2="1298.0" y2="309.6" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1298.0" y1="309.6" x2="1305.2" y2="292.5" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1305.2" y1="292.5" x2="1324.7" y2="288.2" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1324.7" y1="288.2" x2="1345.8" y2="290.1" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1345.8" y1="290.1" x2="1356.5" y2="314.2" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1356.5" y1="314.2" x2="1311.1" y2="324.9" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1323.5" y1="332.5" x2="1305.2" y2="292.5" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1298.0" y1="309.6" x2="1345.8" y2="290.1" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1346.2" y1="329.3" x2="1324.7" y2="288.2" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1356.5" cy="314.2" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1346.2" cy="329.3" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1323.5" cy="332.5" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1311.1" cy="324.9" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1298.0" cy="309.6" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1305.2" cy="292.5" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1324.7" cy="288.2" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1345.8" cy="290.1" r="4.0" fill="#a8d8b9" stroke="#3f4750" stroke-width="1.5"/>
+<rect x="1160" y="420" width="336" height="170" rx="16" fill="#e9e2f7" stroke="#3f4750" stroke-width="2"/>
+<text x="1328.0" y="458" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" text-anchor="middle" font-weight="bold">Negative-transfer</text>
+<text x="1328.0" y="482" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" text-anchor="middle" font-weight="bold">map</text>
+<text x="1328.0" y="508" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">where the rule fails</text>
+<text x="1328.0" y="528" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">→ failure taxonomy</text>
+<text x="1328.0" y="548" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">→ Paper 4 targets</text>
+<line x1="1132" y1="240" x2="1156" y2="240" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1132" y1="500" x2="1156" y2="500" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="40" y="640" width="700" height="100" rx="16" fill="#fdf3c8" stroke="#3f4750" stroke-width="2"/>
+<text x="390" y="678.0" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#222" text-anchor="middle" font-weight="bold">Transfer gap = R²(source→source) − R²(source→target)</text>
+<text x="390" y="710.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">small gap = the rule travels; big gap = it was local knowledge</text>
+<rect x="40" y="790" width="1456" height="190" rx="16" fill="#e9e2f7" stroke="#3f4750" stroke-width="2"/>
+<text x="768" y="828.0" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">Shared motif feature language (Paper 2): the common currency for cross-species comparison</text>
+<circle cx="125" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="175" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="150" cy="928" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="131" y1="898" x2="144" y2="920" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="169" y1="898" x2="156" y2="920" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="150" y="958.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">2-path</text>
+<circle cx="365" cy="905" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="415" cy="905" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="390" cy="865" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="372" y1="896" x2="384" y2="874" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="396" y1="874" x2="408" y2="896" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="376" y1="905" x2="404" y2="905" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="390" y="958.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">3-cycle</text>
+<circle cx="622" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="650" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="678" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="633" y1="886" x2="639" y2="886" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="661" y1="886" x2="667" y2="886" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="624" y1="898" x2="676" y2="898" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="650" y="958.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">feedforward loop</text>
+<circle cx="858" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="902" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="869" y1="884" x2="891" y2="884" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="891" y1="896" x2="869" y2="896" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="880" y="958.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">reciprocal pair</text>
+<circle cx="1100" cy="890" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1066" cy="890" r="10" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1076.9" y1="890.0" x2="1089.1" y2="890.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<circle cx="1134" cy="890" r="10" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1123.1" y1="890.0" x2="1110.9" y2="890.0" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<circle cx="1100" cy="856" r="10" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1100.0" y1="866.9" x2="1100.0" y2="879.1" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<circle cx="1100" cy="924" r="10" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1100.0" y1="913.1" x2="1100.0" y2="900.9" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="1100" y="958.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">hub</text>
+<circle cx="1302" cy="870" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1358" cy="870" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<circle cx="1330" cy="916" r="11" fill="#cdb8ec" stroke="#3f4750" stroke-width="1.5"/>
+<line x1="1308" y1="878" x2="1324" y2="906" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1352" y1="878" x2="1336" y2="906" stroke="#3f4750" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="1330" y="958.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" text-anchor="middle" font-weight="normal">convergence</text>
+</svg>
