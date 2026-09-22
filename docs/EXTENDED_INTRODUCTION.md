@@ -14,6 +14,14 @@ Here is the question of this paper, in napkin form. In Papers 1–2 we trained a
 
 That is all "generalization" means: a rule you *understand* works in new situations; a rule you *memorized* does not. The everyday version: a student who aces the practice problems but freezes when the exam rewords them had memorized the chapter, not learned the material. This paper gives our models the reworded exam — new cortical areas, and a new species.
 
+### The many roads to generalization
+
+**Road 1: set theory (memorization as lookup, rule as compression).** A memorizing model is a lookup table: a set of (neuron, answer) pairs covering exactly the training neurons. A *rule* is a shorter description that also covers neurons outside the set. *Worked example:* napkin truths are A: 0.5, B: 0.1, C: 0.3, D: 0.9. A lookup table storing 4 pairs "predicts" all 4 training neurons perfectly and says nothing about a fifth neuron E. A rule like "prediction = 0.2 × (number of strong incoming arrows)" uses one line: A has 0 strong inputs → 0.0 (error 0.5), ... it fits worse on the training set but is *defined* for any E that arrives. Generalization = the rule's errors on the complement set {neurons not seen in training}. *What this road buys you:* memorization versus understanding becomes a question about the size of the description, not the size of the score. *What it costs you:* "shorter description" is informal here; turning it into bits requires the counting road below.
+
+**Road 2: probability as frequencies (the reworded exam as a count table).** Take the trained model to the second napkin and simply count hits. *Worked example:* on the left napkin (trained), the model is within tolerance on 18 of 20 neurons; on the right napkin (new area), 9 of 20. The 2×2-style summary — source 18/20, target 9/20 — *is* the generalization claim; the transfer gap in hit rate is 0.90 − 0.45 = 0.45. No curves, no distributions: just two fractions and their difference. *What this road buys you:* the headline result of the whole paper is a subtraction of two fractions that anyone can recompute from the released predictions. *What it costs you:* fractions hide *which* neurons failed; 9/20 could be uniform mediocrity or 9 neurons perfect and 11 disastrous, and the difference matters for the failure taxonomy.
+
+**Road 3: geometry (transfer as distance between point clouds).** Plot each neuron's features (motif counts, cell type) as a point; the source area is one cloud of points, the target area another. *Worked example:* suppose source neurons cluster around (3, 1) — 3 convergence motifs, 1 triplet — and target neurons cluster around (3, 4). The clouds overlap in the convergence coordinate but are 3 apart in the triplet coordinate. A rule depending only on the first coordinate transfers; a rule leaning on triplets breaks, and you can *see* why from the plot before running anything. "Feature drift" in the formulas section is exactly this distance, formalized. *What this road buys you:* transfer failure becomes a visible gap between two clouds, attributable to specific coordinates (motifs). *What it costs you:* real feature vectors have dozens of coordinates; the 2D picture is a shadow of a high-dimensional object, and shadows can make separated clouds look overlapping.
+
 ## The primer: what the data actually is
 
 **Wiring diagrams as graphs.** Complete or large connectomes now exist at wildly different scales: the 302-neuron worm *C. elegans* [1], the ~139,000-neuron fruit-fly brain [2], and the MICrONS cubic millimeter of mouse visual cortex (>200,000 cells, ~523 million synapses) [3,4]. All are the same kind of object as our napkins: dots and numbered arrows. That shared format is what makes cross-species comparison thinkable at all.
@@ -46,6 +54,16 @@ flowchart LR
     F --> T
 ```
 
+### The many roads to transfer
+
+The three regimes — zero-shot, alignment, fine-tuning — are one idea ("move the rule, not the napkin") seen through three doors.
+
+**Road 1: automata (a transition table you may or may not edit).** Think of the trained model as a big transition table: row = input pattern, action = mixing-recipe numbers to apply. *Worked example:* a toy table with 3 rules — R1 "if many incoming arrows, predict high OSI", R2 "if layer 4, add 0.1", R3 "if converging partners share tuning, add 0.2". **Zero-shot:** apply the table to the right napkin untouched — W, X, Y, Z get processed by R1–R3 verbatim. **Fine-tuning:** patch table entries — after seeing 5 labeled Z-napkin neurons, R2 becomes "add 0.0" — a few edited cells, table otherwise intact. **Alignment:** leave the table alone but rename the inputs so old rows match new patterns ("what the fly calls a T4 input column, the table reads as layer 4"). *What this road buys you:* the three regimes differ in exactly one thing — *what is allowed to change*: nothing, the vocabulary, or a few cells. *What it costs you:* a real GNN is not an editable table; the "cells" are thousands of shared weights, so one edit touches many implicit rows.
+
+**Road 2: category-flavored composition (transfer as a translator that must respect arrows).** Both napkins are small worlds of dots and composable arrows. Alignment is a *translation* T from right-napkin objects to left-napkin language, and the demand is that T respect composition: the translation of a two-hop path W ⇢ Z must be a two-hop path in the target language. *Worked example:* T(W) = A, T(X) = B, T(Y) = C, T(Z) = D on our two napkins. Then the path W → Y → Z translates to A → C → D — structure preserved, so the left-napkin rule applies. A translator that sent Y to D would break the path, and no rule could survive it. Motif features (Paper 2) are precisely a shared compositional vocabulary: "converges onto an excitatory neuron" means the same diagram in mouse and fly. *What this road buys you:* "the rule travels" becomes "a structure-respecting translation exists", a sharp and falsifiable statement. *What it costs you:* between species, no exact neuron-to-neuron translation exists at all — only motif-level approximate ones — so this road also explains *why* cross-species transfer is the hard column of the matrix.
+
+**Road 3: information theory by counting (fine-tuning as a question budget).** How many yes/no questions about the right napkin must the labels answer before the model works there? *Worked example:* suppose the right-napkin rule differs from the left-napkin rule in 1 unknown coefficient that can take 8 values — log2(8) = 3 questions. Each labeled neuron that says "too high / too low" answers about 1 question (halving the candidates: 8 → 4 → 2 → 1), so ~3 labels should suffice; if instead the whole rulebook is different, the budget is enormous and no small label set will close it. The fine-tuning curve — R² versus labeled-neuron budget — is this counting argument made into a plot. *What this road buys you:* "most of the rule transferred" gets a unit: how few questions remained. *What it costs you:* real labels answer fractional, noisy questions, so the budget is an idealization — a lower bound, not a guarantee.
+
 ## The generalization matrix and the transfer gap
 
 The central deliverable is a **generalization matrix**: rows are training distributions (VISp; pooled mouse; fly), columns are evaluation distributions, and each cell holds held-out predictive performance. The diagonal — train and test on the *same* napkin — is the easy case. The off-diagonal is where truth lives.
@@ -55,6 +73,14 @@ Scoring uses **R²**: the fraction of variation in tuning the model explains, wh
 > **Transfer gap = R²(source → source) − R²(source → target)**
 >
 > **Plain sentence:** how much accuracy the model loses moving from the napkin it trained on to a new napkin — a small gap means the rule travels; a big gap means it was local knowledge.
+
+### The many roads to the generalization matrix
+
+The matrix itself deserves two readings.
+
+**Road 1: linear algebra as a score table.** The generalization matrix is literally a table where row = training napkin, column = test napkin, cell = held-out R². *Worked example:* a toy 2×2 version — train VISp: test VISp 0.30, test VISlm 0.22; train VISlm: test VISp 0.10, test VISlm 0.28. Reading one row answers "how far does this napkin's rule travel?" (VISp's rule travels better: 0.22 > 0.10). Reading one column answers "how easy is this napkin to predict from *anywhere*?" The diagonal cells (0.30, 0.28) are the ceiling each off-diagonal cell is compared against, and the transfer gaps are 0.08 and 0.18 — subtractions along rows. *What this road buys you:* the entire empirical claim of the paper is one table; asymmetry (VISp→VISlm 0.22 versus VISlm→VISp 0.10) is a fact no single number could show. *What it costs you:* each cell compresses thousands of per-neuron errors into one number — the failure taxonomy exists to re-expand the interesting cells.
+
+**Road 2: geometry (the matrix as a map of distances).** Turn the table on its side: think of each napkin as a city and each off-diagonal cell as measuring the *road distance* between cities in rule-space. *Worked example:* with the toy numbers above, the VISp→VISlm "distance" is the gap 0.08 and VISlm→VISp is 0.18 — roads in rule-space are one-way, unlike road maps, so the table is allowed to be asymmetric; the fly column is like a city across water, reachable only if a bridge (shared motif vocabulary) exists. *What this road buys you:* "areas form a cluster, species sit apart" becomes a map-like picture you can navigate. *What it costs you:* a distance map invites averaging, and averaging is the enemy here — the paper's guardrail is to report discrepant cells, not smooth them away.
 
 ```mermaid
 flowchart TD
@@ -92,6 +118,10 @@ flowchart LR
 ## What success looks like
 
 Best case: a generalization matrix whose off-diagonal entries stay high under zero-shot transfer, with Paper 2's motifs as the shared feature language — evidence that function-from-wiring rules are area-general and partly species-general. Equally publishable: a clean map of *where* transfer fails and why, including the honest possibility that Paper 1's weak wiring signal (on the sparse ~1.3-edges-per-neuron graph) means there is currently little rule to transfer — which becomes a concrete requirement for Paper 4's dense-graph methods. The *C. elegans* connectome [1] anchors the structural comparisons as a fully specified reference point.
+
+## Choosing your road
+
+Pick one door per idea; they all lead to the same matrix. If you think in sets and descriptions, take the lookup-table-versus-rule road — generalization is compression. If you think in counts, the frequency road turns transfer into two fractions and a subtraction, and the question-budget road tells you what a fine-tuning curve means. If you think in pictures, the geometry roads show transfer as the gap between two point clouds and the matrix as a one-way road map. If you think in code, the automata road makes the three transfer regimes differ only in what may be edited: nothing, the vocabulary, or a few cells. If you think in diagrams, the composition road makes "the rule travels" mean "a translator exists that respects arrows" — which also explains why the fly column is the hardest. All roads meet at the same honest caveat: on Paper 1's sparse graph there is currently little rule to transfer, so every small off-diagonal effect must survive the nulls before it means biology.
 
 ## References
 
