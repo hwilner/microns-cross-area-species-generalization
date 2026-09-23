@@ -6,6 +6,22 @@
 
 > **Builds on:** Paper 1 (`microns-tuning-from-wiring-benchmark` — trained models and benchmark) and Paper 2 (`microns-connectome-gnn-interpretability` — the distilled, interpretable motif features that act as our transferable currency). Paper 4 (`scalable-connectome-gnn-methods`) uses this paper's failure analysis to set its scaling targets. No neuroscience or machine-learning background is assumed — every idea starts from a tiny example on paper.
 
+## Start here: the math toolkit from zero
+
+Every symbol used later in this document is defined here in plain words, with a tiny numeric example. Nothing below assumes any math background. Come back whenever a symbol looks unfamiliar.
+
+- **Vector.** A short list of numbers in fixed order, like $(3, 1)$ — e.g. a neuron's motif counts "3 convergence motifs, 1 triplet". Two neurons are comparable when their vectors line up.
+- **Matrix.** A table of numbers with rows and columns. The *generalization matrix* at the heart of this paper is literally one: rows = where the model trained, columns = where it was tested, each cell an R² score like $0.22$.
+- **Sum (Σ).** $\sum$ means "add these up": $\sum_j w_j$ over $(3, 1, 5)$ is $9$. A **weighted sum** multiplies first: $3 \cdot 1 + 1 \cdot 1 = 4$.
+- **Probability (as a fraction).** A count over a total, between 0 and 1: 9 successes in 20 neurons is $9/20 = 0.45$. Most "probabilities" in this paper are exactly such hit rates.
+- **Expectation (average).** $\mathbb{E}[x]$ or $\bar{x}$ is the ordinary average: add up, divide by the count. *Example:* average of $(0.5, 0.1, 0.3, 0.9)$ is $0.45$.
+- **Log₂ and bits.** $\log_2(n)$ = "yes/no questions to pin down one of $n$ options": $\log_2(8) = 3$. Entropy, $H = -\sum_i p_i \log_2 p_i$, is the average number of questions a random quantity carries; a fair coin carries 1 bit.
+- **Graph.** $G = (V, E)$: nodes $V$ and weighted arrows $E$. *Example:* $V = \{A,B,C,D\}$, $E = \{A\to C (3), B\to C (1), C\to D (5)\}$ — the left napkin of this paper.
+- **Dot product.** Multiply two vectors position by position and add: $(3,1) \cdot (2,4) = 6 + 4 = 10$. It measures how aligned two feature lists are.
+- **Cosine similarity.** $\cos\theta = \frac{u \cdot v}{\lVert u \rVert \, \lVert v \rVert}$, from −1 (opposite) to +1 (same direction), ignoring overall size. *Example:* $u = (3,1)$, $v = (3,4)$: $\cos\theta = 13 / (\sqrt{10}\cdot 5) \approx 0.82$ — mostly aligned, but not perfectly.
+- **R² (coefficient of determination).** $R^2 = 1 - \frac{\text{model's squared errors}}{\text{squared errors of guessing the average}}$; 0 means "no better than the average", and negative means worse than lazy. *Example:* errors 0.03 vs. 0.35 give $R^2 \approx 0.91$.
+- **Distance between point clouds (feature drift).** One simple version: the distance between the two cloud centers, $\lVert \mu_P - \mu_Q \rVert$. *Example:* centers $(3,1)$ and $(3,4)$ are $\sqrt{0^2 + 3^2} = 3$ apart.
+
 ## Two napkin wiring diagrams
 
 Draw four dots on the left of your page: A, B, C, D, with arrows A → C (3 synapses), B → C (1), C → D (5). This is a tiny connectome — neurons as dots, synapses as numbered arrows. Now draw a *second* napkin on the right: four new dots W, X, Y, Z, with W → Y (3), X → Y (1), Y → Z (5). Different neurons, same *pattern*.
@@ -37,7 +53,11 @@ That is all "generalization" means: a rule you *understand* works in new situati
 "Moving the model to the second napkin" can mean three things, strictest to gentlest:
 
 1. **Zero-shot transfer.** Apply the left-napkin model to the right napkin untouched. No retraining — the exam with no extra study. The purest test of "did it learn a general rule?"
-2. **Feature-space alignment.** Keep the model fixed, but *translate* the right napkin into left-napkin language first: relabel both in the shared vocabulary of Paper 2's motif counts and cell-type labels ("converges onto an excitatory neuron", "participates in a feedforward triplet"), so the model sees familiar descriptors. A glossary, not new lessons.
+2. **Feature-space alignment.** Keep the model fixed, but *translate* the right napkin into left-napkin language first: relabel both in the shared vocabulary of Paper 2's motif counts and cell-type labels ("converges onto an excitatory neuron", "participates in a feedforward triplet"), so the model sees familiar descriptors. A glossary, not new lessons. One concrete way to *check* an alignment: compute the cosine similarity between a target neuron's translated feature vector $u$ and a source neuron's vector $v$,
+
+$$\cos\theta = \frac{u \cdot v}{\lVert u \rVert \, \lVert v \rVert},$$
+
+which for $u = (3, 1)$ and $v = (3, 4)$ is $13 / (\sqrt{10} \cdot 5) \approx 0.82$ — aligned on convergence, drifting on triplets, matching the point-cloud picture in Road 3 above.
 3. **Fine-tuning.** Start from the trained model, then briefly keep training on a few labeled neurons from the new napkin. If a handful of labels restores full accuracy, most of the rule transferred and only details needed adjusting.
 
 ```mermaid
@@ -68,11 +88,17 @@ The three regimes — zero-shot, alignment, fine-tuning — are one idea ("move 
 
 The central deliverable is a **generalization matrix**: rows are training distributions (VISp; pooled mouse; fly), columns are evaluation distributions, and each cell holds held-out predictive performance. The diagonal — train and test on the *same* napkin — is the easy case. The off-diagonal is where truth lives.
 
-Scoring uses **R²**: the fraction of variation in tuning the model explains, where 0 means "no better than guessing the average" (Seeing Theory builds this intuition interactively: https://seeing-theory.brown.edu/; StatQuest has short videos: https://statquest.org/video-index/). The key derived quantity:
+Scoring uses **R²**: the fraction of variation in tuning the model explains, where 0 means "no better than guessing the average" Formally, $$R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2},$$ with truths $y_i$, predictions $\hat{y}_i$, and mean $\bar{y}$ (Seeing Theory builds this intuition interactively: https://seeing-theory.brown.edu/; StatQuest has short videos: https://statquest.org/video-index/). The key derived quantity:
 
 > **Transfer gap = R²(source → source) − R²(source → target)**
 >
 > **Plain sentence:** how much accuracy the model loses moving from the napkin it trained on to a new napkin — a small gap means the rule travels; a big gap means it was local knowledge.
+
+In rendered LaTeX:
+
+$$\Delta_{\mathrm{transfer}} = R^2_{\mathrm{source} \to \mathrm{source}} \;-\; R^2_{\mathrm{source} \to \mathrm{target}}$$
+
+*Tiny-number check:* with the hit rates from the primer — 0.90 at home, 0.45 abroad — the gap is $0.90 - 0.45 = 0.45$, the subtraction anyone can recompute.
 
 ### The many roads to the generalization matrix
 
@@ -112,7 +138,7 @@ flowchart LR
 
 - **Transfer gap:** R²(source→source) − R²(source→target) — *how much skill is lost moving to a new area or species.*
 - **Zero-shot vs fine-tune recovery:** R²(fine-tuned target) − R²(zero-shot target) plotted against labeled-neuron budget — *how much relearning is needed, and how cheap.*
-- **Negative transfer:** R²(transfer model) < R²(target-only baseline) — *imported "knowledge" actually hurt, meaning source and target follow different rules.*
+- **Negative transfer:** R²(transfer model) < R²(target-only baseline) In symbols: $$R^2_{\mathrm{transfer}} < R^2_{\mathrm{target\text{-}only\ baseline}} \implies \text{the imported rule hurt.}$$ — *imported "knowledge" actually hurt, meaning source and target follow different rules.*
 - **Feature drift:** distance between the distribution of motif features in source vs. target — *how different the two wiring languages are before we even ask the model anything.* (Background: StatQuest https://statquest.org/video-index/; Seeing Theory https://seeing-theory.brown.edu/; 3Blue1Brown https://www.3blue1brown.com/topics/neural-networks)
 
 ## What success looks like
@@ -122,6 +148,28 @@ Best case: a generalization matrix whose off-diagonal entries stay high under ze
 ## Choosing your road
 
 Pick one door per idea; they all lead to the same matrix. If you think in sets and descriptions, take the lookup-table-versus-rule road — generalization is compression. If you think in counts, the frequency road turns transfer into two fractions and a subtraction, and the question-budget road tells you what a fine-tuning curve means. If you think in pictures, the geometry roads show transfer as the gap between two point clouds and the matrix as a one-way road map. If you think in code, the automata road makes the three transfer regimes differ only in what may be edited: nothing, the vocabulary, or a few cells. If you think in diagrams, the composition road makes "the rule travels" mean "a translator exists that respects arrows" — which also explains why the fly column is the hardest. All roads meet at the same honest caveat: on Paper 1's sparse graph there is currently little rule to transfer, so every small off-diagonal effect must survive the nulls before it means biology.
+
+## Learn more (verified links)
+
+Each link was checked to load and match the topic.
+
+**Graph theory and GNNs**
+- [Graph theory (Wikipedia)](https://en.wikipedia.org/wiki/Graph_theory) — nodes, edges, and weights: the shared format that makes two napkins (mouse and fly) comparable at all.
+- [Kipf & Welling, GCN (arXiv:1609.02907)](https://arxiv.org/abs/1609.02907) — the message-passing model whose rules this paper tries to move between napkins.
+
+**Similarity and feature spaces**
+- [Cosine similarity (Wikipedia)](https://en.wikipedia.org/wiki/Cosine_similarity) — the dot-product-over-lengths formula used to check whether aligned feature vectors really match.
+- [StatQuest video index](https://statquest.org/video-index/) — short lessons on R-squared, cosine similarity, and cross-validation, all of which appear in the generalization matrix.
+
+**R² and evaluation**
+- [Coefficient of determination (Wikipedia)](https://en.wikipedia.org/wiki/Coefficient_of_determination) — the formal R² definition, including why it can go negative (exactly the negative-transfer case).
+
+**Probability and information**
+- [Seeing Theory](https://seeing-theory.brown.edu/) — interactive probability and regression intuition behind the hit-rate counting and fine-tuning curves.
+- [Entropy (information theory) (Wikipedia)](https://en.wikipedia.org/wiki/Entropy_(information_theory)) — the log₂ question-counting formalized; the fine-tuning "question budget" is entropy by another name.
+
+**Negative results in science**
+- [Null result (Wikipedia)](https://en.wikipedia.org/wiki/Null_result) — why a well-mapped transfer *failure* is a publishable answer, not a non-result.
 
 ## References
 
