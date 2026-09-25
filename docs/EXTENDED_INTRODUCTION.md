@@ -1,10 +1,14 @@
 # Extended Introduction — Paper 3: Does the Rule Travel? Cross-Area and Cross-Species Generalization
 
-![Concept figure: a model trained on mouse primary visual cortex is tested zero-shot, with feature alignment, and with fine-tuning across other cortical areas and the fly visual system, summarized in a generalization matrix](figures/concept_figure.svg)
+![Concept figure: a model trained on mouse primary visual cortex is tested zero-shot, with feature alignment, and with fine-tuning across other cortical areas and the fly visual system, summarized in a generalization matrix](figures/01-concept-schematic.png)
 
 *Figure 1. The Paper 3 pipeline: train on one wiring diagram (mouse VISp), then move the model to new areas and a new species under three transfer regimes; every cell of the resulting generalization matrix records held-out predictive accuracy, and the off-diagonal shortfalls map where the rule fails.*
 
 > **Builds on:** Paper 1 (`microns-tuning-from-wiring-benchmark` — trained models and benchmark) and Paper 2 (`microns-connectome-gnn-interpretability` — the distilled, interpretable motif features that act as our transferable currency). Paper 4 (`scalable-connectome-gnn-methods`) uses this paper's failure analysis to set its scaling targets. No neuroscience or machine-learning background is assumed — every idea starts from a tiny example on paper.
+
+![Data collection and measurement workflow: mouse MICrONS wiring plus function data and the FlyWire fly connectome are prepared into comparable graph datasets for transfer evaluation](figures/02-data-collection.png)
+
+*Data workflow: Mouse MICrONS wiring plus function data and the FlyWire fly connectome are prepared into comparable graph datasets for transfer evaluation.*
 
 ## Start here: the math toolkit from zero
 
