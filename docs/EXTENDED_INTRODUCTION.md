@@ -1,14 +1,14 @@
 # Extended Introduction — Paper 3: Does the Rule Travel? Cross-Area and Cross-Species Generalization
 
-![Concept figure: a model trained on mouse primary visual cortex is tested zero-shot, with feature alignment, and with fine-tuning across other cortical areas and the fly visual system, summarized in a generalization matrix](figures/01-concept-schematic.png)
+![Concept figure: a model trained on mouse VISp wiring is moved to new cortical areas and to the fly visual system under three transfer regimes — zero-shot, feature alignment and fine-tune — with every cell of the generalization matrix recording held-out R-squared, a transfer gap measuring the skill lost in the move, and a negative-transfer map marking where the rule fails](figures/01-concept-schematic.svg)
 
-*Figure 1. The Paper 3 pipeline: train on one wiring diagram (mouse VISp), then move the model to new areas and a new species under three transfer regimes; every cell of the resulting generalization matrix records held-out predictive accuracy, and the off-diagonal shortfalls map where the rule fails.*
+*Concept figure. The Paper 3 pipeline: train on one wiring diagram (mouse VISp wiring), then move the model to new cortical areas and to the fly visual system under three transfer regimes — zero-shot, feature alignment, fine-tune; every cell of the resulting generalization matrix records held-out R² per train×test pair, the transfer gap measures how much skill the move costs, and the negative-transfer map shows where the rule fails. (Mermaid source: `figures/concept_figure.md`.)*
 
 > **Builds on:** Paper 1 (`microns-tuning-from-wiring-benchmark` — trained models and benchmark) and Paper 2 (`microns-connectome-gnn-interpretability` — the distilled, interpretable motif features that act as our transferable currency). Paper 4 (`scalable-connectome-gnn-methods`) uses this paper's failure analysis to set its scaling targets. No neuroscience or machine-learning background is assumed — every idea starts from a tiny example on paper.
 
-![Data collection and measurement workflow: mouse MICrONS wiring plus function data and the FlyWire fly connectome are prepared into comparable graph datasets for transfer evaluation](figures/02-data-collection.png)
+![Data workflow figure: the volumetric EM volume of mouse visual cortex and the measured function data become the mouse wiring graph, while the FlyWire whole-brain connectome and its noisy literature cell-type labels become the fly wiring graph, and both are written in a shared feature format as comparable graph datasets](figures/02-data-collection.svg)
 
-*Data workflow: Mouse MICrONS wiring plus function data and the FlyWire fly connectome are prepared into comparable graph datasets for transfer evaluation.*
+*Data workflow. The volumetric EM volume of mouse visual cortex and the measured function data become the mouse wiring graph; the FlyWire whole-brain connectome and its noisy literature cell-type labels become the fly wiring graph; both are written in a shared feature format, so the two datasets are comparable graph datasets for transfer evaluation. (Mermaid source: `figures/data_collection_figure.md`.)*
 
 ## Start here: the math toolkit from zero
 
@@ -50,7 +50,7 @@ That is all "generalization" means: a rule you *understand* works in new situati
 
 **The model.** Paper 1's *graph neural network* is a gossip procedure: each neuron's "note card" of numbers is passed along arrows (weighted by synapse count) and rewritten with learned mixing recipes, over a few rounds, until each card summarizes the neuron's wiring neighborhood and is read out as a tuning prediction [8]. (Friendly background: 3Blue1Brown, https://www.3blue1brown.com/topics/neural-networks.)
 
-**The honest starting point.** Paper 1's coregistered MICrONS subgraph — 12,894 neurons, 8,128 proofread edges (~1.3 arrows per neuron) — produced a *negative* headline: the wiring-aware GNN (R² ≈ 0.04) did not beat a wiring-free feature baseline (R² ≈ 0.06), and shuffling arrows (keeping each neuron's arrow count) changed nothing. **That hangs over everything here**: we are testing the generalization of models whose within-area wiring signal is currently weak, so small transfer effects need extra care.
+**The honest starting point.** Paper 1's coregistered MICrONS subgraph — 12,894 neurons, 8,128 coregistered edges (mean in+out degree 1.26) — produced a *negative* headline: the wiring-aware GNN (R² ≈ 0.04) did not beat a wiring-free feature baseline (R² ≈ 0.06), and shuffling arrows (keeping each neuron's arrow count) changed nothing. **That hangs over everything here**: we are testing the generalization of models whose within-area wiring signal is currently weak, so small transfer effects need extra care.
 
 ## The three transfer regimes, on the napkins
 
@@ -151,7 +151,7 @@ flowchart LR
 
 ## What success looks like
 
-Best case: a generalization matrix whose off-diagonal entries stay high under zero-shot transfer, with Paper 2's motifs as the shared feature language — evidence that function-from-wiring rules are area-general and partly species-general. Equally publishable: a clean map of *where* transfer fails and why, including the honest possibility that Paper 1's weak wiring signal (on the sparse ~1.3-edges-per-neuron graph) means there is currently little rule to transfer — which becomes a concrete requirement for Paper 4's dense-graph methods. The *C. elegans* connectome [1] anchors the structural comparisons as a fully specified reference point.
+Best case: a generalization matrix whose off-diagonal entries stay high under zero-shot transfer, with Paper 2's motifs as the shared feature language — evidence that function-from-wiring rules are area-general and partly species-general. Equally publishable: a clean map of *where* transfer fails and why, including the honest possibility that Paper 1's weak wiring signal (on the sparse coregistered graph) means there is currently little rule to transfer — which becomes a concrete requirement for Paper 4's dense-graph methods. The *C. elegans* connectome [1] anchors the structural comparisons as a fully specified reference point.
 
 ## Choosing your road
 

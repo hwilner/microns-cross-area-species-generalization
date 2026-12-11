@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1221.2 479" width="1221.2" height="479" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Paper 3 data workflow: two datasets, one graph format</title>
+  <desc id="figure-desc">The volumetric electron-microscopy volume of mouse visual cortex and the function data measured in vivo in the same mice become a mouse wiring graph. The FlyWire whole-brain connectome and the noisy literature cell-type labels for the fly become a fly wiring graph. Both are written in a shared feature format, so the two datasets are comparable graph datasets for transfer evaluation.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 12 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1221.2" height="479" fill="#ffffff"/>
+  <text x="26" y="24" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2933">Paper 3 data workflow: two datasets, one graph format</text>
+  <text x="188.2" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Mouse data</text>
+  <text x="549.1" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Fly data</text>
+  <text x="832" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Graph datasets</text>
+  <text x="1083.7" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Shared format</text>
+  <path d="M 311.4 127.5 L 529.6 127.5 L 529.6 100.33 L 747.8 100.33" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 350.4 231 L 549.1 231 L 549.1 116.67 L 747.8 116.67" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 916.2 108.5 L 944.2 108.5 L 944.2 219.67 L 972.2 219.67" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 680.1 325 L 717.85 325 L 717.85 307.33 L 755.6 307.33" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 691.8 419 L 723.7 419 L 723.7 323.67 L 755.6 323.67" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 908.4 315.5 L 940.3 315.5 L 940.3 242.33 L 972.2 242.33" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="65" y="84" width="246.4" height="87" rx="8" fill="#eef2f7" stroke="#5b6b7f" stroke-width="2"/>
+  <text x="188.2" y="112.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">volumetric EM volume</text>
+  <text x="188.2" y="131.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">of mouse visual cortex</text>
+  <text x="188.2" y="150.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">VISp / VISlm / VISal / VISrl</text>
+  <rect x="26" y="197" width="324.4" height="68" rx="8" fill="#eef2f7" stroke="#5b6b7f" stroke-width="2"/>
+  <text x="188.2" y="225.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Measured function data</text>
+  <text x="188.2" y="244.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">co-registered two-photon, ~75k neurons</text>
+  <rect x="747.8" y="84" width="168.4" height="49" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="832" y="112.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Mouse wiring graph</text>
+  <rect x="418.1" y="291" width="262" height="68" rx="8" fill="#eef2f7" stroke="#5b6b7f" stroke-width="2"/>
+  <text x="549.1" y="319.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">FlyWire whole-brain connectome</text>
+  <text x="549.1" y="338.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">~139k neurons, 54.5M synapses</text>
+  <rect x="406.4" y="385" width="285.4" height="68" rx="8" fill="#eef2f7" stroke="#5b6b7f" stroke-width="2"/>
+  <text x="549.1" y="413.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Noisy literature cell-type labels</text>
+  <text x="549.1" y="432.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">not co-registered with imaging</text>
+  <rect x="755.6" y="291" width="152.8" height="49" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="832" y="319.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Fly wiring graph</text>
+  <rect x="972.2" y="197" width="223" height="68" rx="8" fill="#eaf4ec" stroke="#3f7d52" stroke-width="2"/>
+  <text x="1083.7" y="225.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Shared feature format</text>
+  <text x="1083.7" y="244.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">comparable graph datasets</text>
+</svg>
