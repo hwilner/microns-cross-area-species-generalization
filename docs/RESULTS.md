@@ -67,3 +67,25 @@ Results-package assembly (versioned tables + figures) is tracked in [#12](../../
 | Issue graph integrity | PASS | 20/20 issues open; dependency chains verified: #2 → #8 → #13 → #15 → #18 (umbrella #5); #7 → #11 → #17 → #19 (umbrella #3, blocked by #5 + Paper 2 motifs); #6/#10/#14 (umbrella #1, blocked by #3); #9 ← #1, #12/#16/#20 (umbrella #4, blocked by #1). |
 | Test suite (`python -m pytest -q`) | DEFERRED (needs code) | `src/` and `tests/` are planned paths not yet committed; the harness and its synthetic unit tests arrive with [#13](../../../issues/13). README "Use and validation" updated to say so. |
 | Real-data compute (transfer runs, FlyWire comparison) | DEFERRED (needs environment/data) | Gated on Papers 1–2 frozen artifacts, MICrONS per-area splits (#2), and FlyWire access (#7). |
+
+## Software verification record — 2026-12-11
+
+This section records what was **executed** against the committed tree on
+2026-12-11. It is a record about this repository's own software and
+documentation, not about neuroscience, and it **establishes no scientific
+result**. Tables 1–5 and the figure register above are unchanged and remain
+empty, and the dated validation record of 2026-10-29 above is left exactly as
+it was, including its reference to the PNG asset that was tracked then: the
+concept figure is now `docs/figures/01-concept-schematic.svg`, and the
+PNG it named was removed by this sweep.
+
+| Check | Criterion | Verdict |
+|---|---|---|
+| Documentation claims (`python tools/check_docs_consistency.py`) | relative links resolve; relative issue links climb to this repository's issue tracker; no document claims a reserved table or figure number; the quoted Paper 1 numbers agree with each other; the worked examples are self-consistent | PASS |
+| Figure rendering (`python tools/render_figures.py --check`) | both tracked figures are byte-identical to a fresh rendering, and both Mermaid sources match the committed node and edge tables | PASS |
+| Mutation harness (`python tools/check_guards.py`) | every check is proved able to fail: 13 of 13 mutations applied and caught | PASS |
+| Live issue map (`python tools/check_docs_consistency.py --only issue-map`) | every issue the documentation cites exists in this repository | PASS |
+| Real-data compute (transfer runs, FlyWire comparison) | — | DEFERRED (needs environment/data — Papers 1–2 frozen artifacts, per-area splits #2, and FlyWire access #7) |
+
+The full record, including what this run does **not** establish, is in
+[docs/VERIFICATION.md](VERIFICATION.md).

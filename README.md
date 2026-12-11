@@ -28,12 +28,12 @@ Work is decomposed into 20 atomic issues with explicit dependencies; four `[M]`/
 | [#15](../../issues/15) | Run zero-shot + fine-tuned cross-area transfer with baselines | #13 |
 | [#18](../../issues/18) | Versioned generalization matrix and summary | #15 |
 | [#5](../../issues/5) | Umbrella: cross-area transfer evaluation | #2; sub-tasks #8, #13, #15, #18 |
-| [#7](../../issues/7) | Build FlyWire optic-lobe graph with cited functional labels | FlyWire open data |
+| [#7](../../issues/7) | Build FlyWire optic-lobe graph with cited functional labels | #5; Paper 2 motif set (external) |
 | [#11](../../issues/11) | Apply Paper 2 motif feature set to FlyWire graph | #7; Paper 2 motif set (external) |
 | [#17](../../issues/17) | Cross-species structure–function comparison with nulls | #11 |
 | [#19](../../issues/19) | FlyWire cross-species comparison report | #17 |
 | [#3](../../issues/3) | Umbrella: FlyWire cross-species comparison | #5; sub-tasks #7, #11, #17, #19 |
-| [#6](../../issues/6) | Pre-register negative-transfer failure taxonomy categories | — (gates #10) |
+| [#6](../../issues/6) | Pre-register negative-transfer failure taxonomy categories | #3 (gates #10) |
 | [#10](../../issues/10) | Failure breakdown by area, species, and feature | #6; transfer results (#5) |
 | [#14](../../issues/14) | Failure taxonomy report as first-class results | #10 |
 | [#1](../../issues/1) | Umbrella: negative-transfer failure taxonomy | #3; sub-tasks #6, #10, #14 |
@@ -45,7 +45,7 @@ Work is decomposed into 20 atomic issues with explicit dependencies; four `[M]`/
 
 ## Results
 
-**Current status:** planning stage; blocked on Papers 1–2 artifacts. No empirical results exist yet. The results package is pre-registered in [docs/RESULTS.md](docs/RESULTS.md): captioned paper-style Tables 1–5 (split inventory, zero-shot generalization matrix, label-budget curves, cross-species comparison, failure taxonomy) and planned Figures 1–2, each linked to its authorizing issue(s), plus a completed validation record (Table 6). Given Paper 1's sparse-graph negative result, "there is currently little wiring signal to transfer" is a first-class outcome and will be stated as such if that is what the matrix shows.
+**Current status:** planning stage; blocked on Papers 1–2 artifacts. No empirical results exist yet. The results package is pre-registered in [docs/RESULTS.md](docs/RESULTS.md): captioned paper-style Tables 1–5 (split inventory, zero-shot generalization matrix, label-budget curves, cross-species comparison, failure taxonomy) and planned Figures 1–2, each linked to its authorizing issue(s), plus a completed validation record (Table 6). Given Paper 1's sparse-graph negative result, "there is currently little wiring signal to transfer" is a first-class outcome and will be stated as such if that is what the matrix shows. The software verification record for this repository is [docs/VERIFICATION.md](docs/VERIFICATION.md); it reports what the checks above established and, equally, what they did not.
 
 ## What is included
 
@@ -54,6 +54,7 @@ Work is decomposed into 20 atomic issues with explicit dependencies; four `[M]`/
 | `docs/` | Introduction, extended introduction, methods, pre-registered results skeleton, concept figure and data-workflow figure. |
 | `src/` | *Planned* — transfer-learning and cross-species alignment utilities (arrive with [#13](../../issues/13)). |
 | `tests/` | *Planned* — synthetic graph tests, including a two-"area" toy graph with a planted wiring rule (arrive with [#13](../../issues/13)). |
+| `tools/` | Figure renderer, repository checks, and the mutation harness that proves those checks can fail. |
 
 ## Use and validation
 
@@ -61,7 +62,9 @@ Work is decomposed into 20 atomic issues with explicit dependencies; four `[M]`/
 python -m pytest -q   # planned entry point; the harness + synthetic tests land with issue #13
 ```
 
-Nothing runnable is committed yet — the repo is at planning stage and this command becomes valid when [#13](../../issues/13) closes. Real-data runs are deferred (need Papers 1–2 artifacts, MICrONS per-area splits, and FlyWire access).
+There is no analysis code in the current tree: `src/` and `tests/` are the implementation deliverables of issue #13, so there is no synthetic test suite for model behaviour to run, and `python -m pytest -q` becomes valid when [#13](../../issues/13) closes. What *is* executable today is the repository's own documentation tooling, which checks the claims these documents make about themselves; continuous integration runs it on every push.
+
+The runs behind that tooling are recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md). Real-data runs are deferred (need Papers 1–2 artifacts, MICrONS per-area splits, and FlyWire access).
 
 ## Keywords
 

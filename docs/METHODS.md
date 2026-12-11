@@ -6,7 +6,8 @@ Audience: new contributors. What exists, what is planned, which decisions are op
 
 - **Documentation**: `docs/INTRODUCTION.md` (generalization matrix design, data table, references), `docs/EXTENDED_INTRODUCTION.md` (plain-language version) and `docs/RESULTS.md` (the pre-registered results package).
 - **Figures**: `docs/figures/01-concept-schematic.svg` (the pipeline) and `docs/figures/02-data-collection.svg` (the data workflow), both rendered deterministically by `tools/render_figures.py` from a committed table of nodes and edges, so a figure cannot drift away from the pipeline it depicts.
-- **Issue tracker**: twenty open issues decompose the work (see the README's issue-mapped plan).
+- **Repository checks**: `tools/check_docs_consistency.py` verifies the claims these documents make about themselves, and `tools/check_guards.py` proves that each of those checks can fail.
+- **Issue tracker**: twenty open issues decompose the work — five umbrella cards (#1, #3, #4, #5) and their fifteen sub-tasks. The full map, with every dependency, is in the README's research plan.
 - **Inherited from Paper 1** (`microns-tuning-from-wiring-benchmark`): trained GNN and `features_mlp` baseline, fixed splits over the 12,894 coregistered neurons (8,128 edges), the rewired-null procedure, and the evaluation harness — all treated as frozen inputs. **Inherited from Paper 2** (`microns-connectome-gnn-interpretability`): the ablation-validated motif feature set, our planned cross-dataset feature language.
 
 ## Intended
@@ -14,10 +15,10 @@ Audience: new contributors. What exists, what is planned, which decisions are op
 | Issue | Work | Depends on |
 |---|---|---|
 | [#2](../../../issues/2) | Prepare per-area evaluation splits (VISp / VISlm / VISal / VISrl) | Paper 1 splits |
-| [#1](../../../issues/1) | Negative-transfer failure taxonomy | — |
+| [#1](../../../issues/1) | Negative-transfer failure taxonomy | #3 |
 | [#5](../../../issues/5) | Run cross-area transfer evaluation | #2, Paper 1 models |
 | [#3](../../../issues/3) | FlyWire cross-species structure–function comparison | #5, Paper 2 motifs |
-| [#4](../../../issues/4) | Assemble results package and manuscript outline | all above |
+| [#4](../../../issues/4) | Assemble results package and manuscript outline | #1 |
 
 ## Planned decisions and rationale
 

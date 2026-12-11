@@ -1,0 +1,60 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  docs-checks:
+    name: Documentation checks (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Check the documentation against its own claims
+        run: python tools/check_docs_consistency.py --skip issue-map
+      - name: Check the tracked figures against their renderer
+        run: python tools/render_figures.py --check
+
+  guard-mutations:
+    name: Prove that the checks can fail
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Break the tree one thing at a time and confirm every check notices
+        run: python tools/check_guards.py
+
+  issue-map:
+    name: Issue map
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Check that every issue the documentation points at exists
+        run: python tools/check_docs_consistency.py --only issue-map
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

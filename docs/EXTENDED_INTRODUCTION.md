@@ -50,7 +50,7 @@ That is all "generalization" means: a rule you *understand* works in new situati
 
 **The model.** Paper 1's *graph neural network* is a gossip procedure: each neuron's "note card" of numbers is passed along arrows (weighted by synapse count) and rewritten with learned mixing recipes, over a few rounds, until each card summarizes the neuron's wiring neighborhood and is read out as a tuning prediction [8]. (Friendly background: 3Blue1Brown, https://www.3blue1brown.com/topics/neural-networks.)
 
-**The honest starting point.** Paper 1's coregistered MICrONS subgraph — 12,894 neurons, 8,128 proofread edges (~1.3 arrows per neuron) — produced a *negative* headline: the wiring-aware GNN (R² ≈ 0.04) did not beat a wiring-free feature baseline (R² ≈ 0.06), and shuffling arrows (keeping each neuron's arrow count) changed nothing. **That hangs over everything here**: we are testing the generalization of models whose within-area wiring signal is currently weak, so small transfer effects need extra care.
+**The honest starting point.** Paper 1's coregistered MICrONS subgraph — 12,894 neurons, 8,128 coregistered edges (mean in+out degree 1.26) — produced a *negative* headline: the wiring-aware GNN (R² ≈ 0.04) did not beat a wiring-free feature baseline (R² ≈ 0.06), and shuffling arrows (keeping each neuron's arrow count) changed nothing. **That hangs over everything here**: we are testing the generalization of models whose within-area wiring signal is currently weak, so small transfer effects need extra care.
 
 ## The three transfer regimes, on the napkins
 
