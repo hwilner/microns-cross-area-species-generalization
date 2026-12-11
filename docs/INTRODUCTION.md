@@ -1,8 +1,8 @@
 # Introduction — Paper 3: Cross-Area and Cross-Species Generalization
 
-![Concept figure: a model trained on mouse primary visual cortex is tested zero-shot, with feature alignment, and with fine-tuning across other cortical areas and the fly visual system, summarized in a generalization matrix](figures/01-concept-schematic.png)
+![Concept figure: a model trained on mouse VISp wiring is moved to new cortical areas and to the fly visual system under three transfer regimes — zero-shot, feature alignment and fine-tune — with every cell of the generalization matrix recording held-out R-squared, a transfer gap measuring the skill lost in the move, and a negative-transfer map marking where the rule fails](figures/01-concept-schematic.svg)
 
-*Figure 1. The Paper 3 pipeline at a glance: train on one wiring diagram (mouse VISp), then move the model to new areas and a new species under three transfer regimes; every cell of the generalization matrix records held-out accuracy, and the off-diagonal shortfalls map where the rule fails. (Mermaid fallback: `figures/concept_figure.md`.)*
+*Concept figure. The Paper 3 pipeline at a glance: train on one wiring diagram (mouse VISp wiring), then move the model to new cortical areas and to the fly visual system under three transfer regimes — zero-shot, feature alignment, fine-tune; every cell of the generalization matrix records held-out R² per train×test pair, the transfer gap measures how much skill the move costs, and the negative-transfer map shows where the rule fails. (Mermaid source: `figures/concept_figure.md`.)*
 
 **Series note:** This is **Paper 3 of 4** in the MICrONS function-from-wiring series. **It builds on Paper 1** (`microns-tuning-from-wiring-benchmark` — models and benchmark) **and Paper 2** (`microns-connectome-gnn-interpretability` — transferable motif feature set). Paper 4 uses this paper's failure analysis to define scaling targets.
 

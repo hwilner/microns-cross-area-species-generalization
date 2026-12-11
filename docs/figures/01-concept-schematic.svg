@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1112 385" width="1112" height="385" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Paper 3 concept pipeline: does the wiring rule travel?</title>
+  <desc id="figure-desc">A model is trained on mouse primary visual cortex wiring and then moved to other cortical areas and to the fly visual system under three transfer regimes: zero-shot, feature alignment, and fine-tuning. Every cell of the generalization matrix records a held-out R-squared score for one train-by-test pair, the transfer gap compares the score at the training area with the score at the target, and the negative-transfer map shows where the rule fails.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 12 5 L 0 10 z" fill="#5b6b7f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1112" height="385" fill="#ffffff"/>
+  <text x="26" y="24" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2933">Paper 3 concept pipeline: does the wiring rule travel?</text>
+  <text x="141.4" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Source wiring</text>
+  <text x="408.7" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Three transfer regimes (D2)</text>
+  <text x="695.5" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Generalization matrix (D1)</text>
+  <text x="986.2" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Cross-species and failure map (D4)</text>
+  <path d="M 256.8 195 L 296.5 195 L 296.5 118 L 336.2 118" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 256.8 212 L 284.8 212 L 284.8 212 L 312.8 212" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 256.8 229 L 298.45 229 L 298.45 306 L 340.1 306" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 481.2 118 L 520.9 118 L 520.9 191.6 L 560.6 191.6" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 504.6 212 L 532.6 212 L 532.6 205.2 L 560.6 205.2" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 477.3 306 L 518.95 306 L 518.95 218.8 L 560.6 218.8" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 695.5 272 L 695.5 246" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 830.4 200.67 L 868.15 200.67 L 868.15 118 L 905.9 118" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <path d="M 830.4 223.33 L 858.4 223.33 L 858.4 212 L 886.4 212" fill="none" stroke="#5b6b7f" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="26" y="178" width="230.8" height="68" rx="8" fill="#eef2f7" stroke="#5b6b7f" stroke-width="2"/>
+  <text x="141.4" y="206.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Train on mouse VISp wiring</text>
+  <text x="141.4" y="225.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Paper 1 GNN + labels</text>
+  <rect x="336.2" y="84" width="145" height="68" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="408.7" y="112.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Zero-shot:</text>
+  <text x="408.7" y="131.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">apply untouched</text>
+  <rect x="312.8" y="178" width="191.8" height="68" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="408.7" y="206.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Feature alignment:</text>
+  <text x="408.7" y="225.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">shared motif language</text>
+  <rect x="340.1" y="272" width="137.2" height="68" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="408.7" y="300.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Fine-tune:</text>
+  <text x="408.7" y="319.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">few new labels</text>
+  <rect x="560.6" y="178" width="269.8" height="68" rx="8" fill="#e7f0f8" stroke="#3f6ea5" stroke-width="2"/>
+  <text x="695.5" y="206.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Generalization matrix</text>
+  <text x="695.5" y="225.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">held-out R² per train×test pair</text>
+  <rect x="607.4" y="272" width="176.2" height="87" rx="8" fill="#fdf3e0" stroke="#b07d2b" stroke-width="2"/>
+  <text x="695.5" y="300.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Transfer gap =</text>
+  <text x="695.5" y="319.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">R²(source→source)</text>
+  <text x="695.5" y="338.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">− R²(source→target)</text>
+  <rect x="905.9" y="84" width="160.6" height="68" rx="8" fill="#eaf4ec" stroke="#3f7d52" stroke-width="2"/>
+  <text x="986.2" y="112.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Fly visual system</text>
+  <text x="986.2" y="131.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">FlyWire labels</text>
+  <rect x="886.4" y="178" width="199.6" height="68" rx="8" fill="#eaf4ec" stroke="#3f7d52" stroke-width="2"/>
+  <text x="986.2" y="206.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Negative-transfer map:</text>
+  <text x="986.2" y="225.83" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">where the rule fails</text>
+</svg>

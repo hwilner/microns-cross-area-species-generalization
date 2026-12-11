@@ -8,7 +8,7 @@ Every connectomics result faces the same skeptical question: is it a general pri
 
 ## Extended introduction
 
-Plain-language walkthrough assuming no background — connectomes as wiring diagrams, graph neural networks as message-passing learners, and why transfer is a stronger test of generality than any single-dataset benchmark: [docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md). The pipeline at a glance is in the concept figure ([docs/figures/01-concept-schematic.png](docs/figures/01-concept-schematic.png), Mermaid fallback [docs/figures/concept_figure.md](docs/figures/concept_figure.md)).
+Plain-language walkthrough assuming no background — connectomes as wiring diagrams, graph neural networks as message-passing learners, and why transfer is a stronger test of generality than any single-dataset benchmark: [docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md). The pipeline at a glance is in the concept figure ([docs/figures/01-concept-schematic.svg](docs/figures/01-concept-schematic.svg), Mermaid source [docs/figures/concept_figure.md](docs/figures/concept_figure.md)); the data workflow is in [docs/figures/02-data-collection.svg](docs/figures/02-data-collection.svg) ([Mermaid source](docs/figures/data_collection_figure.md)).
 
 **Series position.** This is **Paper 3 of 4** in the MICrONS function-from-wiring series. **It builds on Paper 1** (`microns-tuning-from-wiring-benchmark` — trained models, frozen splits, evaluation harness) **and Paper 2** (`microns-connectome-gnn-interpretability` — ablation-validated motif feature set). Paper 4 uses this paper's failure analysis to define scaling targets.
 
@@ -51,7 +51,7 @@ Work is decomposed into 20 atomic issues with explicit dependencies; four `[M]`/
 
 | Path | Contents |
 |---|---|
-| `docs/` | Introduction, extended introduction, methods, pre-registered results skeleton, concept figures. |
+| `docs/` | Introduction, extended introduction, methods, pre-registered results skeleton, concept figure and data-workflow figure. |
 | `src/` | *Planned* — transfer-learning and cross-species alignment utilities (arrive with [#13](../../issues/13)). |
 | `tests/` | *Planned* — synthetic graph tests, including a two-"area" toy graph with a planted wiring rule (arrive with [#13](../../issues/13)). |
 
