@@ -83,8 +83,9 @@ PNG it named was removed by this sweep.
 |---|---|---|
 | Documentation claims (`python tools/check_docs_consistency.py`) | relative links resolve; relative issue links climb to this repository's issue tracker; no document claims a reserved table or figure number; the quoted Paper 1 numbers agree with each other; the worked examples are self-consistent | PASS |
 | Figure rendering (`python tools/render_figures.py --check`) | both tracked figures are byte-identical to a fresh rendering, and both Mermaid sources match the committed node and edge tables | PASS |
-| Mutation harness (`python tools/check_guards.py`) | every check is proved able to fail: 13 of 13 mutations applied and caught | PASS |
-| Live issue map (`python tools/check_docs_consistency.py --only issue-map`) | every issue the documentation cites exists in this repository | PASS |
+| Mutation harness (`python tools/check_guards.py`) | every check is proved able to fail: 13 of 13 mutations applied and caught, plus three network-free proofs (a check that could not run is reported as a skip rather than a pass, the checker survives an absent local certificate authority, and the transport falls back to the next trust store) | PASS |
+| Live issue map (`python tools/check_docs_consistency.py --only issue-map --require`) | every issue the documentation cites exists in this repository; `--require` makes the command fail when the check could not run | PASS |
+| Continuous integration on the first merge commit (`b343ff3`) | all three workflow jobs pass on a runner that has no local certificate authority | FAIL — the issue-map job aborted because the checker demanded a certificate-authority file that exists only on the development machine; fixed in the branch that carries this section, and guarded by the three proofs listed above |
 | Real-data compute (transfer runs, FlyWire comparison) | — | DEFERRED (needs environment/data — Papers 1–2 frozen artifacts, per-area splits #2, and FlyWire access #7) |
 
 The full record, including what this run does **not** establish, is in

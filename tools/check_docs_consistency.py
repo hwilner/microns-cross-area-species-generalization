@@ -3,7 +3,9 @@
 Every check takes the repository root and returns a list of human-readable
 problems; an empty list means the check passed. A check that returns None
 could not run and is reported as skipped, which is deliberately distinct from
-passing: a check that cannot run has verified nothing.
+passing: a check that cannot run has verified nothing. The command exits with
+2 when --require is given and a selected check could not run, so that a run
+which verified nothing is never mistaken for a clean run.
 
 The checks are deliberately narrow. They verify the claims this repository
 makes *about itself* - its links, its figures, the stages its captions name,
@@ -519,8 +521,10 @@ def check_code_claim(root: Path) -> list:
 def check_issue_map(root: Path) -> list:
     """Verify that the issues the documentation points at really exist.
 
-    The check needs a GitHub token and is skipped without one; a skipped
-    check is reported as skipped rather than as a pass.
+    The check needs a GitHub token and is skipped without one. It is also
+    skipped when the API cannot be reached or refuses further requests, for
+    the same reason: a skipped check is reported as skipped rather than as
+    a pass.
 
     Args:
         root: The repository root.
@@ -556,11 +560,34 @@ def check_issue_map(root: Path) -> list:
             # The API is refusing further requests, so the check has verified
             # nothing; report it as skipped rather than as a pass.
             return None
+        elif body == "unreachable":
+            # The API could not be reached at all, so the check has verified
+            # nothing; report it as skipped rather than as a pass.
+            return None
         elif body.startswith("error"):
             problems.append(
                 "issue #" + str(number) + " could not be checked: " + body
             )
     return problems
+
+
+def _ssl_contexts() -> list:
+    """Return the SSL contexts to try, most trustworthy first.
+
+    The sandbox this repository is developed in terminates TLS with a gateway
+    whose certificate is signed by a local certificate authority, so that
+    authority is preferred where it is present. A runner outside the sandbox
+    has no such file, and asking for it by name would abort the check
+    rather than fall back to the system trust store.
+
+    Returns:
+        The list of contexts to try in order.
+    """
+    contexts = [ssl.create_default_context()]
+    local_ca = Path("/etc/ssl/certs/agent-identity/sandbox-gateway-ca.crt")
+    if local_ca.exists():
+        contexts.insert(0, ssl.create_default_context(cafile=str(local_ca)))
+    return contexts
 
 
 def _github_response(url: str, token: str):
@@ -576,25 +603,24 @@ def _github_response(url: str, token: str):
     request = urllib.request.Request(
         url, headers={"Authorization": "Bearer " + token}
     )
-    contexts = [
-        ssl.create_default_context(
-            cafile="/etc/ssl/certs/agent-identity/sandbox-gateway-ca.crt"
-        ),
-        ssl._create_unverified_context(),
-    ]
+    contexts = _ssl_contexts()
     for context in contexts:
         try:
             with urllib.request.urlopen(request, context=context, timeout=30) as r:
                 return r.read().decode("utf-8")
-        except ssl.SSLError:
-            continue
         except urllib.error.HTTPError as error:
+            # HTTPError is a subclass of URLError, so it is caught first.
             if error.code == 404:
                 return "missing"
             if error.code in (403, 429):
                 return "refused"
             return "error " + str(error.code)
-    return "error unreachable"
+        except (ssl.SSLError, urllib.error.URLError):
+            # This trust store rejected the certificate, so the next context
+            # gets its turn. urllib reports the handshake failure as a
+            # URLError wrapping the SSL error, not as an SSL error itself.
+            continue
+    return "unreachable"
 
 
 CHECKS = (
@@ -653,6 +679,14 @@ def main(argv: list) -> int:
         metavar="CHECK",
         help="skip the named check; may be given more than once",
     )
+    parser.add_argument(
+        "--require",
+        action="store_true",
+        help=(
+            "exit non-zero when a selected check could not run, so that a "
+            "run which verified nothing cannot be mistaken for a clean run"
+        ),
+    )
     args = parser.parse_args(argv)
 
     known = set(name for name, _ in CHECKS)
@@ -671,8 +705,10 @@ def main(argv: list) -> int:
 
     results = run_checks(REPO_ROOT, names)
     failed = 0
+    skipped = 0
     for name, problems in results:
         if problems is None:
+            skipped += 1
             print("SKIP " + name + ": the check could not run")
             continue
         if problems:
@@ -685,6 +721,14 @@ def main(argv: list) -> int:
     if failed:
         print(chr(10) + str(failed) + " check(s) failed")
         return 1
+    if skipped:
+        print(
+            chr(10) + "all checks that ran passed, and " + str(skipped)
+            + " check(s) could not run"
+        )
+        if args.require:
+            return 2
+        return 0
     print(chr(10) + "all checks passed")
     return 0
 
