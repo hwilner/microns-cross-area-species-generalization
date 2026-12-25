@@ -1,4 +1,4 @@
-# Software verification record — Paper 3
+# Software verification record
 
 **Scope.** This record covers the repository's own documentation tooling: the
 figure renderer, the repository checks, and the mutation harness. It is a
@@ -13,7 +13,7 @@ lookup, which needs a GitHub token and is therefore a job of its own.
 
 | Command | What it establishes |
 |---|---|
-| `python tools/check_docs_consistency.py` | The claims the documents make about themselves hold: relative links resolve, relative issue links climb to this repository's issue tracker, the tracked figures are byte-identical to a fresh rendering, every figure caption names the stages its figure shows, no document claims a table or figure number the pre-registered register reserves, the Paper 1 numbers quoted here agree with each other, and the worked examples are arithmetically self-consistent. |
+| `python tools/check_docs_consistency.py` | The claims the documents make about themselves hold: relative links resolve, relative issue links climb to this repository's issue tracker, the tracked figures are byte-identical to a fresh rendering, every figure caption names the stages its figure shows, no document claims a table or figure number the pre-registered register reserves, the benchmark numbers quoted here agree with each other, and the worked examples are arithmetically self-consistent. |
 | `python tools/render_figures.py --check` | The two tracked figures match a fresh rendering of the committed node and edge tables, and both Mermaid sources match those tables. |
 | `python tools/check_guards.py` | Every check above can fail: the harness breaks one claim at a time in a scratch copy and requires the matching check to report the break. It also proves that a check which could not run is reported as a skip rather than as a pass, and that the GitHub transport survives a trust store that rejects the certificate. |
 | `python tools/check_docs_consistency.py --only issue-map --require` | Every issue the documents cite exists in this repository. `--require` makes the command fail when the check could not run, so a green run always means the issues were really looked up. |

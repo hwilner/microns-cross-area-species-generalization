@@ -1,4 +1,4 @@
-# Methods — Paper 3: Cross-Area and Cross-Species Generalization
+# Methods — Cross-Area and Cross-Species Generalization
 
 Audience: new contributors. What exists, what is planned, which decisions are open (with the rule that settles them), and the hygiene that keeps transfer claims honest.
 
@@ -8,16 +8,16 @@ Audience: new contributors. What exists, what is planned, which decisions are op
 - **Figures**: `docs/figures/01-concept-schematic.svg` (the pipeline) and `docs/figures/02-data-collection.svg` (the data workflow), both rendered deterministically by `tools/render_figures.py` from a committed table of nodes and edges, so a figure cannot drift away from the pipeline it depicts.
 - **Repository checks**: `tools/check_docs_consistency.py` verifies the claims these documents make about themselves, and `tools/check_guards.py` proves that each of those checks can fail.
 - **Issue tracker**: twenty open issues decompose the work — five umbrella cards (#1, #3, #4, #5) and their fifteen sub-tasks. The full map, with every dependency, is in the README's research plan.
-- **Inherited from Paper 1** (`microns-tuning-from-wiring-benchmark`): trained GNN and `features_mlp` baseline, fixed splits over the 12,894 coregistered neurons (8,128 edges), the rewired-null procedure, and the evaluation harness — all treated as frozen inputs. **Inherited from Paper 2** (`microns-connectome-gnn-interpretability`): the ablation-validated motif feature set, our planned cross-dataset feature language.
+- **Inherited from the companion benchmark** (`microns-tuning-from-wiring-benchmark`): trained GNN and `features_mlp` baseline, fixed splits over the 12,894 coregistered neurons (8,128 edges), the rewired-null procedure, and the evaluation harness — all treated as frozen inputs. **Inherited from the companion interpretability study** (`microns-connectome-gnn-interpretability`): the ablation-validated motif feature set, our planned cross-dataset feature language.
 
 ## Intended
 
 | Issue | Work | Depends on |
 |---|---|---|
-| [#2](../../../issues/2) | Prepare per-area evaluation splits (VISp / VISlm / VISal / VISrl) | Paper 1 splits |
+| [#2](../../../issues/2) | Prepare per-area evaluation splits (VISp / VISlm / VISal / VISrl) | benchmark splits |
 | [#1](../../../issues/1) | Negative-transfer failure taxonomy | #3 |
-| [#5](../../../issues/5) | Run cross-area transfer evaluation | #2, Paper 1 models |
-| [#3](../../../issues/3) | FlyWire cross-species structure–function comparison | #5, Paper 2 motifs |
+| [#5](../../../issues/5) | Run cross-area transfer evaluation | #2, benchmark models |
+| [#3](../../../issues/3) | FlyWire cross-species structure–function comparison | #5, companion motif set |
 | [#4](../../../issues/4) | Assemble results package and manuscript outline | #1 |
 
 ## Planned decisions and rationale
@@ -26,7 +26,7 @@ Audience: new contributors. What exists, what is planned, which decisions are op
 
 **D2 — Three transfer regimes, always reported together.** Zero-shot, feature-space alignment, and fine-tuning with a labeled-neuron budget sweep (e.g., 16 / 64 / 256 / 1024 labels). Rationale: zero-shot alone overstates failure (maybe only the input format differs); fine-tuning alone overstates success (enough target labels can relearn anything). The *curve* across budgets is the informative object.
 
-**D3 — Paper 2 motifs are the common currency.** Cross-dataset comparisons are run both with raw GNN embeddings and with Paper 2's motif-count features. Rationale: motifs are the only representation with a biological name attached; if transfer succeeds on embeddings but fails on motifs (or vice versa) that difference is itself a finding.
+**D3 — The companion motif set is the common currency.** Cross-dataset comparisons are run both with raw GNN embeddings and with the companion study's motif-count features. Rationale: motifs are the only representation with a biological name attached; if transfer succeeds on embeddings but fails on motifs (or vice versa) that difference is itself a finding.
 
 **D4 — Fly labels are noisy by construction.** Fly functional labels come from literature cell-type annotations, not co-registered imaging. Rationale for proceeding anyway: typed classes like T4/T5 direction selectivity are among the best-established structure–function links in neuroscience [5]; but we propagate label uncertainty via label-noise-robust losses and a sensitivity analysis (results re-derived under 10–30% random label corruption must not change qualitatively).
 
@@ -41,7 +41,7 @@ Audience: new contributors. What exists, what is planned, which decisions are op
 ### U2 — How to test whether source and target use "the same rule"
 
 - **Option A — Performance-based:** the transfer gap and negative-transfer diagnostics (does the transferred model beat a target-only baseline?). Simple, direct, but coarse: two different rules can score similarly.
-- **Option B — Representation-based:** compare *how* the model represents neurons in source vs. target (e.g., similarity of learned embedding structure across areas; per-motif attribution agreement from Paper 2). Finer-grained, but representation-similarity measures have their own pathologies.
+- **Option B — Representation-based:** compare *how* the model represents neurons in source vs. target (e.g., similarity of learned embedding structure across areas; per-motif attribution agreement from the companion interpretability study). Finer-grained, but representation-similarity measures have their own pathologies.
 - **Rule:** both are run; a "same rule" claim requires (i) transfer gap below a pre-registered threshold relative to the rewired-null baseline, and (ii) agreement of the top motif attributions across areas. Disagreement between A and B is reported, not resolved ad hoc.
 
 ## Parametric vs. non-parametric decision guide
@@ -71,8 +71,8 @@ flowchart TD
 
 - **Leakage in graph splits.** The MICrONS graph spans areas, so neurons near an area boundary have cross-area edges. Splits are made **spatially contiguous** (split by region, not by random node draw), and any evaluation neuron whose 2-hop neighborhood crosses into the training region is flagged and reported separately. Random node splits would let the model "cheat" through shared neighbors and inflate transfer scores.
 - **Seed policy.** Every cell of the matrix uses ≥ 5 seeds with pinned defaults in `src/`; fine-tuning runs use the same seed set as the source model to keep pairing valid.
-- **Null models.** Every transfer score is reported alongside (i) the within-target `features_mlp`-style baseline and (ii) transfer of a model trained on the degree-preserving rewired graph. Paper 1's honest null — GNN R² ≈ 0.04 ≈ rewired, below MLP ≈ 0.06 — means the bar for claiming "transfer of wiring knowledge" is beating both, not just beating chance.
-- **Honest negative results.** Given Paper 1's sparse-graph negative result, "there is currently little wiring signal to transfer" is a first-class outcome and will be stated as such; it is precisely the input Paper 4 needs. Negative transfer (transfer *hurts*) is reported, not filtered out.
+- **Null models.** Every transfer score is reported alongside (i) the within-target `features_mlp`-style baseline and (ii) transfer of a model trained on the degree-preserving rewired graph. The companion benchmark's honest null — GNN R² ≈ 0.04 ≈ rewired, below MLP ≈ 0.06 — means the bar for claiming "transfer of wiring knowledge" is beating both, not just beating chance.
+- **Honest negative results.** Given the benchmark's sparse-graph negative result, "there is currently little wiring signal to transfer" is a first-class outcome and will be stated as such; it is precisely the input later scaled-up work needs. Negative transfer (transfer *hurts*) is reported, not filtered out.
 - **No homology claims.** Fly↔mouse comparisons are framed as shared computational problems, not shared ancestry of circuits; cross-species conclusions are bounded by noisy fly labels and stated as model-level statements only.
 
 ## Definition of done for each matrix cell

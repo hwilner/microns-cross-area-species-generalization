@@ -168,8 +168,8 @@ def _collide_figure_label(root: Path) -> bool:
     return _replace(
         root,
         "docs/INTRODUCTION.md",
-        "*Concept figure. The Paper 3 pipeline at a glance:",
-        "*Figure 1. The Paper 3 pipeline at a glance:",
+        "*Concept figure. The pipeline at a glance:",
+        "*Figure 1. The pipeline at a glance:",
     )
 
 
